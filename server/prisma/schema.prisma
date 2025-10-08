@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model aplicaciones {
+  id                Int                 @id
+  nombre_aplicacion String?
+  estado            String?
+  matriz_aplicacion matriz_aplicacion[]
+  roles             roles[]
+}
+
+model cambio_matriz {
+  id                 Int       @id
+  id_matriz          Int?
+  numero_revision    Int?
+  fecha              DateTime? @db.Date
+  cambios_realizados String?
+  observacion        String?
+  conformidad        String?
+  matrices           matrices? @relation(fields: [id_matriz], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model funciones {
+  id        Int       @id
+  id_matriz Int?
+  proceso   String?
+  funcion   String?
+  matrices  matrices? @relation(fields: [id_matriz], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model matrices {
+  id                  Int                 @id
+  codigo_matriz       String?
+  nombre_area         String?
+  fecha_revision      DateTime?           @db.Date
+  compania            String?
+  cargo               String?
+  estado              String?
+  version             Int?
+  fecha_creacion      DateTime?           @db.Timestamp(6)
+  fecha_actualizacion DateTime?           @db.Timestamp(6)
+  cambio_matriz       cambio_matriz[]
+  funciones           funciones[]
+  matriz_aplicacion   matriz_aplicacion[]
+}
+
+model matriz_aplicacion {
+  id                    Int                     @id
+  id_matriz             Int?
+  id_aplicacion         Int?
+  estado                String?
+  aplicaciones          aplicaciones?           @relation(fields: [id_aplicacion], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  matrices              matrices?               @relation(fields: [id_matriz], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  matriz_aplicacion_rol matriz_aplicacion_rol[]
+}
+
+model matriz_aplicacion_rol {
+  id                   Int                @id
+  id_matriz_aplicacion Int?
+  id_rol               Int?
+  estado               String?
+  matriz_aplicacion    matriz_aplicacion? @relation(fields: [id_matriz_aplicacion], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  roles                roles?             @relation(fields: [id_rol], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model roles {
+  id                    Int                     @id
+  id_aplicacion         Int?
+  perfil_esquema_rol    String?
+  descripcion           String?
+  estado                String?
+  matriz_aplicacion_rol matriz_aplicacion_rol[]
+  aplicaciones          aplicaciones?           @relation(fields: [id_aplicacion], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
