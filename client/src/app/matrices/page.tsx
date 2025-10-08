@@ -46,10 +46,6 @@ export default function MatricesPage() {
         ObtenerDataMatrices();
     }, []);
 
-    // Función que filtra por cualquier campo (Área, Cargo, Estado)
-    // Devuelve todas las coincidencias como opciones (value = id) para que el usuario
-    // vea todas las filas posibles; al seleccionar, handleChange usa el id para
-    // filtrar la tabla a la fila exacta.
     const loadOptions = async (inputValue: string): Promise<SelectOption[]> => {
         if (!inputValue) return [];
 
@@ -60,10 +56,6 @@ export default function MatricesPage() {
             (m.estado ?? "").toLowerCase().includes(filterText)
         );
 
-        // Mapear todas las coincidencias a opciones. Usamos el id como `value`
-        // para identificar unívocamente la matriz seleccionada. Añadimos la fecha
-        // corta en la etiqueta para ayudar a distinguir entradas con el mismo
-        // nombre/cargo.
         const options: SelectOption[] = filtered.map(m => ({
             value: m.id?.toString() ?? '',
             // Mostrar Área, Cargo y Estado para distinguir elementos con el mismo nombre

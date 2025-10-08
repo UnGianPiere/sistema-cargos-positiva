@@ -57,21 +57,8 @@ export default function Sidebar() {
     const pathname = usePathname();
 
     return (
-        <aside className="w-64 bg-content-light dark:bg-content-dark p-6 hidden xl:flex lg:flex-col lg:justify-between sticky top-0 shadow-sm h-screen">
-
+        <aside className="w-64 p-6 hidden xl:flex shadow-sm ">
             <div>
-                <div className="flex justify-center my-5">
-                    <div className="relative h-18 w-18  rounded-full bg-amber-300">
-                        <Image
-                            src="/icon.webp"
-                            fill={true}
-                            alt="Picture of the author"
-                            className="object-cover rounded-full"
-                        />
-                    </div>
-                </div>
-
-
                 <nav className="flex flex-col gap-2">
                     {navItems.map((item) => {
                         const isActive = pathname === item.href;

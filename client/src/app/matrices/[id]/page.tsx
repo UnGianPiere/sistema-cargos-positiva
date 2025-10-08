@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { Loader2, ArrowLeft } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 export default function MatrizDetalle() {
     const { id } = useParams();
@@ -27,7 +27,7 @@ export default function MatrizDetalle() {
 
     if (loading) {
         return (
-            <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-blue-50">
+            <div className="h-full w-full flex  items-center justify-center bg-gradient-to-br from-gray-50 to-blue-50">
                 <div className="text-center space-y-4">
                     <Loader2 className="w-12 h-12 animate-spin text-blue-600 mx-auto" />
                     <p className="text-gray-600 font-medium">Cargando matriz...</p>
@@ -38,7 +38,7 @@ export default function MatrizDetalle() {
 
     if (!dataMatriz) {
         return (
-            <div className="min-h-screen w-full flex items-center justify-center">
+            <div className="h-full w-full flex items-center justify-center">
                 <p className="text-gray-500">No se encontró la matriz</p>
             </div>
         );
@@ -51,31 +51,31 @@ export default function MatrizDetalle() {
     }, {});
 
     return (
-        <section className="relative min-h-screen w-full bg-gradient-to-br from-gray-50 to-blue-50">
+        <section className="relative w-full bg-gradient-to-br from-gray-50 to-blue-50 overflow-y-auto">
 
-            <Link href={'/matrices'} className="fixed top-0 ">
-                <div className="flex justify-center items-center bg-[gray]/60 rounded-full p-2 mt-5 hover:text-amber-50 cursor-pointer">
+            <Link href={'/matrices'} className="fixed ml-3">
+                <div className="flex justify-center items-center bg-[gray]/50 rounded-full p-2 mt-5 hover:text-amber-50 cursor-pointer">
                     <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={2}
-                    stroke="currentColor"
-                    className="w-5 h-5"
-                >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15 19l-7-7 7-7"
-                    />
-                </svg>
-                </div>  
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth={2}
+                        stroke="currentColor"
+                        className="w-5 h-5"
+                    >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M15 19l-7-7 7-7"
+                        />
+                    </svg>
+                </div>
             </Link>
 
             <div className="w-full h-full px-4 py-6 md:px-6 lg:px-8">
 
                 {/* Header */}
-                <div className="bg-gradient-to-r from-orange-600 to-orange-500 text-white p-2 rounded-lg shadow-lg mb-6">
+                <div className="bg-gradient-to-r from-orange-600/70 to-orange-500/70 text-white p-2 rounded-lg shadow-lg mb-6">
                     <h1 className="text-md font-bold text-center">
                         MATRIZ DE ROLES
                     </h1>
@@ -83,22 +83,22 @@ export default function MatrizDetalle() {
 
                 {/* 1. DATOS GENERALES */}
                 <div className="mb-6 bg-white rounded-lg shadow-md overflow-hidden">
-                    <div className="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-3 px-6 font-semibold text-base md:text-md">
+                    <div className="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-1 px-6 font-semibold text-base md:text-md">
                         1. DATOS GENERALES
                     </div>
 
                     <div className="p-4 md:p-6">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-1">
                             {[
                                 { label: "NOMBRE DEL ÁREA", value: dataMatriz.nombre_area },
+                                { label: "CARGO", value: dataMatriz.cargo },
                                 { label: "FECHA DE REVISIÓN", value: dataMatriz.fecha_revision?.split("T")[0] },
                                 { label: "COMPAÑÍA", value: dataMatriz.compania },
-                                { label: "CARGO", value: dataMatriz.cargo },
                                 { label: "ESTADO", value: dataMatriz.estado },
                                 { label: "VERSIÓN", value: dataMatriz.version },
                             ].map((item, idx) => (
-                                <div key={idx} className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
-                                    <div className="bg-slate-500 text-white p-1 text-sm font-semibold">
+                                <div key={idx} className=" rounded-[3px] overflow-hidden hover:shadow-md transition-shadow">
+                                    <div className="bg-slate-500/30 text-[#1f2022] p-1 text-xs font-semibold">
                                         {item.label}
                                     </div>
                                     <div className="bg-white p-1 text-sm text-gray-700">
@@ -112,7 +112,7 @@ export default function MatrizDetalle() {
 
                 {/* 2. FUNCIONES POR PROCESO */}
                 <div className="mb-4 bg-white rounded-lg shadow-md overflow-hidden">
-                    <div className="bg-gradient-to-r from-blue-900 to-blue-800 text-white px-4 py-2 font-semibold text-sm md:text-base">
+                    <div className="bg-gradient-to-r from-blue-900 to-blue-800 text-white px-4 py-1 font-semibold text-sm md:text-base">
                         2. FUNCIONES POR PROCESO
                     </div>
                     <div className="overflow-x-auto">
@@ -149,7 +149,7 @@ export default function MatrizDetalle() {
 
                 {/* 3. CAMBIOS DE MATRIZ */}
                 <div className="mb-4 bg-white rounded-lg shadow-md overflow-hidden">
-                    <div className="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-2 px-4 font-semibold text-sm md:text-base">
+                    <div className="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-1 px-4 font-semibold text-sm md:text-base">
                         3. CAMBIOS DE MATRIZ
                     </div>
                     <div className="p-2">
@@ -196,7 +196,7 @@ export default function MatrizDetalle() {
 
                 {/* 4. APLICACIONES Y ROLES */}
                 <div className="mb-4 bg-white rounded-lg shadow-md overflow-hidden">
-                    <div className="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-2 px-4 font-semibold text-sm md:text-base">
+                    <div className="bg-gradient-to-r from-blue-900 to-blue-800 text-white py-1 px-4 font-semibold text-sm md:text-base">
                         4. APLICACIONES
                     </div>
                     <div className="p-2">

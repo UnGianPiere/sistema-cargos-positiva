@@ -20,8 +20,6 @@ Thumbs.db
 # Ignorar todo .env excepto los que quieras mantener
 # (no se incluye *.env por defecto, así se suben al repo)
 # Si quieres ignorar .env.example, puedes hacerlo
-.env.*
-!.env
 
 # IDEs / editores
 .vscode/
